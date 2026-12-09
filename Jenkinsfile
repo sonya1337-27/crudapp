@@ -11,7 +11,7 @@ pipeline {
         APP_NAME = 'app'
         CANARY_APP_NAME = 'app-canary'
         DOCKER_HUB_USER = 'sonya1337'
-        GIT_REPO = 'https://github.com/sonya1337/crudapp.git'
+        GIT_REPO = 'https://github.com/sonya1337-27/crudapp.git'
         BACKEND_IMAGE_NAME = 'crudback'
         DATABASE_IMAGE_NAME = 'crudmysql'
         MANAGER_IP = '192.168.0.1'
