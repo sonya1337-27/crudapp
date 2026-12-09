@@ -3,7 +3,7 @@ pipeline {
         docker {
             image 'sonya1337/my-jenkins-agent:latest'
             args '-v /var/run/docker.sock:/var/run/docker.sock --network=jenkins_net'
-            label 'docker-agent'
+            agent any
         }
     }
 
