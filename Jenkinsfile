@@ -52,13 +52,19 @@ pipeline {
         stage('Canary tests') {
             steps {
                 sh """
-                    sleep 15
+                    echo "Waiting 60 seconds for canary services to start..."
+                    sleep 60
+                    echo "Starting canary health checks..."
                     for i in \$(seq 1 10); do
-                        curl -sf http://${MANAGER_IP}:8081/ > /dev/null || {
+                        echo "Attempt \$i of 10"
+                        if curl -sf http://${MANAGER_IP}:8081/ > /dev/null 2>&1; then
+                            echo "Canary test passed on attempt \$i"
+                        else
                             echo "Canary test failed on attempt \$i"
                             docker stack rm ${CANARY_APP_NAME}
                             exit 1
-                        }
+                        fi
+                        sleep 10
                     done
                     echo "All 10 canary requests passed"
                 """
