@@ -11,7 +11,7 @@
     <title>Hello, world!</title>
   </head>
   <body>
-  <p><a href="tovari.php">Список товаров</a></p>
+  <p><a href="tovari.php">Список n1dfh1s</a></p>
   <p><a href="cart.php">Корзина</a></p>
   <p><a href="checkout.php">Checkout</a></p>
   <div class="container">
