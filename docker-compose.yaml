@@ -8,23 +8,23 @@ services:
         condition: on-failure
     ports:
       - "8080:80"
-    depends_on:
-      - db
-      - phpmyadmin
   db:
     image: sonya1337/crudmysql
     command: --default-authentication-plugin=mysql_native_password
     deploy:
       replicas: 1
+      placement:
+        constraints: [node.hostname == manager]
       restart_policy:
         condition: on-failure
     environment:
       MYSQL_ROOT_PASSWORD: 'secret'
+      MYSQL_ROOT_HOST: '%'
       MYSQL_DATABASE: 'lena'
     ports:
       - "3306:3306"
     volumes:
-      - mysql-data:/var/lib/mysql
+      - mysql-final:/var/lib/mysql
   phpmyadmin:
     image: phpmyadmin/phpmyadmin:5.0.1
     deploy:
@@ -38,4 +38,4 @@ services:
     ports:
       - "5000:80"
 volumes:
-  mysql-data:
+  mysql-final:
